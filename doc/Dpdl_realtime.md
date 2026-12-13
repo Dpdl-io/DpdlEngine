@@ -540,7 +540,7 @@ println("creating and executing a dpdl task with realtime mode...")
 
 println("creating task...")
 
-dpdl_stack_push(realtime, priority=23, start=false)
+dpdl_stack_push(realtime, priority=23, autostart=false)
 
 >>task(my_task)
 	println("executing task...")

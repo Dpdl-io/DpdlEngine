@@ -14,7 +14,7 @@ by **SEE Solutions** &copy;
 
 ## **`Dpdl`** - a rapid development Programming Language and constrained Device platform
 
-**Dpdl** is a rapid development <ins>**Programming Language**</ins> and <ins>**constrained Device platform**</ins> with built-in **Database** and **Agents** technology, and has powerful AI generative code and Polyglot programming capabilities.
+**Dpdl** is a rapid development <ins>**Programming Language**</ins> and <ins>**constrained Device platform**</ins> with built-in **Database** and **Agents** technology, that has powerful AI generative code and Polyglot programming capabilities.
 
 Dpdl comes as a very <ins>**compact**</ins> and <ins>**portable**</ins> execution engine (*DpdlEngine*), compatible with JVM, with an **extensible API interface**, that enables to execute <ins>**Dpdl programming language**</ins> code (**dpdl-lang**), as well as code in <ins>**different programming languages**</ins> or any other custom code syntax, <ins>**directly embedded**</ins> within dpdl source code, simultaneously, of multiple types and at it's <ins>**native speed**</ins>.
 
@@ -175,7 +175,7 @@ The component '**DpdlAgent**' includes an agent development middle-ware based on
 
 ## Features
 
-* **DpdlEngine is optimized to run on a wide range of platforms** (any JVM platform 1.3+ and later Spec, JavaME (CLDC, CDC). The core engine runs also on JVM 1.1 spec compliant VMs, on 64-bit and 32-bit systems
+* **DpdlEngine is optimized to run on a wide range of platforms** (any JVM platform 1.3+ and later Spec, JavaME (CLDC, CDC). The core engine runs also on JVM 1.1 spec compliant VMs, on 64-bit and also 32-bit systems
 * **Access to the underlying JVM platform API's and to external java libraries**
 * **Access to Native shared C/C++ libraries**
 * **Features meta-programming techniques**: compile-time (CTMP) and runtime (RTMP) meta-programming
@@ -207,10 +207,11 @@ The speedup is x 25 times faster compared to a standard record store access
 
 ## Some Design considerations that were taken into account when developing Dpdl
 
-* Dpdl has been designed and implemented to be <ins>**Simple**</ins> and <ins>**Robust**</ins> -> Simple things, simply work in Software systems
-* Easily <ins>**Extendible**</ins> and <ins>**Customizable**</ins> -> Adding or adapting features should be possible and straight forward, conceptually and technically
+* Dpdl has been designed to be <ins>**Simple**</ins> and <ins>**Robust**</ins> -> Simple things, simply work
+* Easily <ins>**Extendible**</ins> and <ins>**Customizable**</ins> -> Adding or adapting features is possible and straight forward, conceptually and technically
 * <ins>**Portable**</ins> across different platforms and versions of JVM -> Ensure Backward compatibility (JVM) to the best possible extent. This has been a primary focus since the very beginning 
 * <ins>**Compact**</ins> code footprint and no depencencies to facilitate porting Dpdl to constrained devices
+* Fully **`Human-Authored Software`**
 
 
 ## Dpdl sample code
