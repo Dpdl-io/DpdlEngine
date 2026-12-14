@@ -50,6 +50,11 @@ Dpdl introduces the concept of '*embedded code sections*' that enables code of d
 
 Everything comes already included as part of the *DpdlEngine* release, **<ins>No additional installations needed</ins>**.
 
+Dpdl_Swiss_Knife_like_Tool
+<p align="center">
+	<img src="https://www.dpdl.io/images/dpdl/Dpdl_Swiss_Knife_like_programming_Tool.png">
+</p>
+
 At current stage, Dpdl supports the <ins>**embedding** and **execution**</ins> of the following **programming language** code, <ins>**directly embedded**</ins> within dpdl code: 
 
 * **`C`** (**interpreted & compiled**)
