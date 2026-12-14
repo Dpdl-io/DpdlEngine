@@ -50,7 +50,6 @@ Dpdl introduces the concept of '*embedded code sections*' that enables code of d
 
 Everything comes already included as part of the *DpdlEngine* release, **<ins>No additional installations needed</ins>**.
 
-Dpdl_Swiss_Knife_like_Tool
 <p align="center">
 	<img src="https://www.dpdl.io/images/dpdl/Dpdl_Swiss_Knife_like_programming_Tool.png">
 </p>
