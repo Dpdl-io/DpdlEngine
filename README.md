@@ -54,7 +54,7 @@ Everything comes already included as part of the *DpdlEngine* release, **<ins>No
 	<img src="https://www.dpdl.io/images/dpdl/Dpdl_Swiss_Knife_like_programming_Tool.png"  width="65%" height="65%">
 </p>
 
-At current stage, Dpdl supports the <ins>**embedding** and **execution**</ins> of the following **programming language** code, <ins>**directly embedded**</ins> within dpdl code: 
+At current stage, Dpdl supports the <ins>**embedding**</ins> and <ins>**execution**</ins> of the following **programming language** code, <ins>**directly**</ins> within dpdl code: 
 
 * **`C`** (**interpreted & compiled**)
 * **`C++`**
