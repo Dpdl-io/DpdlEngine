@@ -52,7 +52,7 @@ The Dpdl programming language **`dpdl-lang`** is a general-purpose programming l
 
 Dpdl introduces the concept of '*embedded code sections*' that enables code of different programming languages, or any custom developed code syntax, to be <ins>embedded</ins> and <ins>executed</ins> directly within dpdl code. The execution is driven by means of dedicated '*Dpdl language plug-ins*', distributed along with the '*DpdlEngine*' release, or developed ad-hoc and distributed separately --> Also *Community* driven via **`DpdlHub`** - www.dpdlhub.org
 
-### **Dpdl** = dpdl-lang + DB + Agents + AI + ( *C + 'C++' + Python + JavaScript + Julia + Java + Lua + Ruby + PHP + Perl + Groovy + Ring + V + Scheme + Clojure + Tcl + Wat/Wasm + Wgsl + OpenCL + Slang + Modelica*) = <ins>Powerful and Versatile</ins>
+### **Dpdl** = dpdl-lang + DB + Agents + AI + ( *C + 'C++' + Python + JavaScript + Julia + Java + Lua + Ruby + PHP + Perl + Groovy + Ring + V + Scheme + Clojure + Tcl + Wat/Wasm + Wgsl + OpenCL + Slang + Lean + Modelica*) = <ins>Powerful and Versatile</ins>
 
 Everything comes already included as part of the *DpdlEngine* release, **<ins>No additional installations needed</ins>**.
 
@@ -83,6 +83,7 @@ At current stage, Dpdl supports the <ins>**embedding**</ins> and <ins>**executio
 * **`Wgsl`** (WebGPU)
 * **`OCL`** (OpenCL)
 * **`Slang`** (Slang Shading Language)
+* **`Lean`**
 * **`Modelica`**
 
 and also for some less known, but yet very powerful programming languages:
@@ -186,7 +187,7 @@ The component '**DpdlAgent**' includes an agent development middle-ware based on
 * **Access to Native shared C/C++ libraries**
 * **Features meta-programming techniques**: compile-time (CTMP) and runtime (RTMP) meta-programming
 * **Automatic code generation and execution of 'embedded code sections' at runtime** (*Dpdl language plug-ins*)
-* **Multiple 'Dpdl language plug-ins' available for executing 'embedded code sections':** <em>C, C++, Python, MicroPython, Julia, JavaScript, Lua , Ruby, mruby, Java, PHP, Perl, Groovy, Ring, V, Scheme, Clojure, Tcl, Wat/Wasm, Wgsl, OpenCL, Slang and Modelica</em> **programming language code can be <ins>embedded</ins> and <ins>executed</ins> directly <ins>within dpdl code**</ins> (interpreted / compiled code)
+* **Multiple 'Dpdl language plug-ins' available for executing 'embedded code sections':** <em>C, C++, Python, MicroPython, Julia, JavaScript, Lua , Ruby, mruby, Java, PHP, Perl, Groovy, Ring, V, Scheme, Clojure, Tcl, Wat/Wasm, Wgsl, OpenCL, Slang, Lean and Modelica</em> **programming language code can be <ins>embedded</ins> and <ins>executed</ins> directly <ins>within dpdl code**</ins> (interpreted / compiled code)
 * **Everything is already included**, **<ins>No additional installations needed</ins>** (except user libraries)
 * **Further programming languages and syntax interpreters can be embedded via a dedicated kernel execution interface in form of 'Dpdl language plug-ins'**
 * **Includes embedded C compiler:** On-the-fly compilation of embedded C code (ANSI C & ISO C99) for multiple platforms (i386, x86_64, ARM-32, ARM-64, RISC-V), compiles in memory at runtime -> <ins>very Fast compile time!!!</ins>
@@ -1127,6 +1128,7 @@ and also for some less known, but yet very powerful programming languages:
 * **`Wgsl`** -> WebGPU shading language
 * **`OCL`** -> Open Computing Language (OpenCL)
 * **`Slang`** -> Slang Shading Language
+* **`Lean`** -> Proof Assistant Programming Language (for Math)
 * **`AI`**  -> see [doc/DpdlAINerd.md](https://github.com/Dpdl-io/DpdlEngine/blob/main/doc/DpdlAINerd.md)
 
 
@@ -1294,13 +1296,13 @@ At current state, the '**DpdlEngine**' release can include the following *Dpdl l
 
 ### Add-on Dpdl language plug-ins - compatibility matrix
 
-| Platform |Wasm |Sql |Wsgl |OCL (OpenCL)|Slang |AI |
-| ---  | --- | --- | --- | --- | --- | --- |
-| Linux x86_64 |X|X|X|X|X|X|
-| Mac OS X (aarch64) |X|X|X|X|X|X|
-| Raspberry PI 3 (armv7)|*|X|*|*|X|*|
-| Windows64|*|X|*|*|X|*|
-| RISC-V |*|X|*|*|X|*|
+| Platform |Wasm |Sql |Wsgl |OCL (OpenCL)|Slang |Lean |AI |
+| ---  | --- | --- | --- | --- | --- | --- | --- |
+| Linux x86_64 |X|X|X|X|X|X|X|
+| Mac OS X (aarch64) |X|X|X|X|X|X|X|
+| Raspberry PI 3 (armv7)|*|X|*|*|X|*|-|
+| Windows64|*|X|*|*|X|*|*|
+| RISC-V |*|X|*|*|X|*|*|
 
 
 (X + version) **Supported**
