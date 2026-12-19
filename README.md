@@ -26,6 +26,11 @@ Dpdl enables **Polyglot programming**, on multiple platforms and on constrained 
 	<img src="https://www.dpdl.io/images/platform/Dpdl_programming_language_framework_small.png">
 </p>
 
+<p align="center">
+<a href="#features">Features</a> |
+<a href="#documentation">Documentation</a> |
+</p>
+
 The Dpdl language constructs and syntax are simple and intuitive, yet powerful, with an object oriented paradigm (**OOP**) interoperable with **JVM platform APIs** and **Native shared libraries**.
 
 It enables also dynamic code generation and execution of heterogeneous embedded code sections, featuring <ins>**meta-Programming**</ins> techniques.
@@ -49,10 +54,6 @@ Dpdl introduces the concept of '*embedded code sections*' that enables code of d
 ### **Dpdl** = dpdl-lang + DB + Agents + AI + ( *C + 'C++' + Python + JavaScript + Julia + Java + Lua + Ruby + PHP + Perl + Groovy + Ring + V + Scheme + Clojure + Tcl + Wat/Wasm + Wgsl + OpenCL + Slang + Modelica*) = <ins>Powerful and Versatile</ins>
 
 Everything comes already included as part of the *DpdlEngine* release, **<ins>No additional installations needed</ins>**.
-
-<p align="center">
-	<img src="https://www.dpdl.io/images/dpdl/Dpdl_Swiss_Knife_like_programming_Tool.png"  width="65%" height="65%">
-</p>
 
 At current stage, Dpdl supports the <ins>**embedding**</ins> and <ins>**execution**</ins> of the following **programming language** code, <ins>**directly**</ins> within dpdl code: 
 
@@ -130,7 +131,7 @@ The component '**DpdlAgent**' includes an agent development middle-ware based on
 
 ## <ins>Compact</ins>, <ins>Robust</ins>, <ins>Extensible</ins> and <ins>Portable</ins> to almost every platform
 
-## Docs
+## Documentation
 
 [dpdl-lang quick Tour](https://github.com/Dpdl-io/DpdlEngine/blob/main/Dpdl_lang_quick_tour.md)
 
@@ -1678,6 +1679,8 @@ www.dpdl-lang.it
 www.dpdl.dev
 
 www.dpdl.ai
+
+www.dpdl.it
 
 www.dpdlhub.org 
 
