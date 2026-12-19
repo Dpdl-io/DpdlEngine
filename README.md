@@ -29,6 +29,7 @@ Dpdl enables **Polyglot programming**, on multiple platforms and on constrained 
 <p align="center">
 <a href="#features">Features</a> |
 <a href="#documentation">Documentation</a> |
+<a href="#examples">Examples</a>
 </p>
 
 The Dpdl language constructs and syntax are simple and intuitive, yet powerful, with an object oriented paradigm (**OOP**) interoperable with **JVM platform APIs** and **Native shared libraries**.
@@ -219,7 +220,7 @@ The speedup is x 25 times faster compared to a standard record store access
 * Fully **`Human-Authored Software`**
 
 
-## Dpdl sample code
+## Examples
 
 ### **dpdl-lang** example: Download and decode data in json format via http
 
