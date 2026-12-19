@@ -1329,6 +1329,7 @@ println("model simulation exit code: " + exit_code)
 - ocl -> https://registry.khronos.org/OpenCL/specs/3.0-unified/html/OpenCL_C.html
 - wgsl -> https://www.w3.org/TR/webgpu/
 - slang -> https://shader-slang.org/
+- lean -> https://lean-lang.org/
 - wasm -> https://webassembly.org/
  
  

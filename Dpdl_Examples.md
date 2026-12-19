@@ -566,6 +566,11 @@ this is my sample json:
 
 	[tcl/dpdlTclExample.h](https://github.com/Dpdl-io/DpdlEngine/blob/main/DpdlLibs/tcl/dpdlTclExample.h)
 
+* Example dpdl code with an embedded code section in Lean code that simply reverses some lists
+
+	[lean/dpdlLeanExample.h](https://github.com/Dpdl-io/DpdlEngine/blob/main/DpdlLibs/lean/dpdlLeanExample.h)
+
+
 [Index](#index)
 
 
