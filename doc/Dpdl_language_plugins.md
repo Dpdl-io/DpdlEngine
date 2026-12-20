@@ -153,6 +153,7 @@ Custom *Dpdl language plug-ins* can be developed ad-hoc and integrated via simpl
 * [Embedding 'SQL' code](#embedding-sql-code)
 * [Embedding 'OCaml' code](#embedding-ocaml-code)
 * [Embedding 'Tcl' code](#embedding-tcl-code)
+* [Embedding 'Lean' code](#embedding-lean-code)
 * [Embedding 'Modelica' code](#embedding-modelica-code)
 
 </td></tr>
@@ -1249,13 +1250,82 @@ println("embedded Tcl code section exit code: " + exit_code)
 * [Table of Contents](#table-of-contents)
 
 
+### Embedding 'Lean' code
+
+'Lean' code can be embedded and executed within Dpdl by using the keyword **`>>lean`**
+
+Lean is a programming language and proof assistant that enables correct, maintainable, and formally verified code, applicable for Automation, Mathematics and Program Verification.
+
+**Example dpdl code with embedded 'Lean' code:**
+
+```python
+
+println("applying a format verification for prime numbers...")
+
+>>lean
+	/-- A prime is a number larger than 1 with only trivial divisors -/
+	def IsPrime (n : Nat) := 1 < n ∧ ∀ k, 1 < k → k < n → ¬ k ∣ n
+	
+	/-- Every number larger than 1 has a prime factor -/
+	theorem exists_prime_factor :
+	    ∀ n, 1 < n → ∃ k, IsPrime k ∧ k ∣ n := by
+	  intro n h1
+	  -- Either `n` is prime...
+	  by_cases hprime : IsPrime n
+	  · grind [Nat.dvd_refl]
+	  -- ... or it has a non-trivial divisor with a prime factor
+	  · obtain ⟨k, _⟩ : ∃ k, 1 < k ∧ k < n ∧ k ∣ n := by
+	      simp_all [IsPrime]
+	    obtain ⟨p, _, _⟩ := exists_prime_factor k (by grind)
+	    grind [Nat.dvd_trans]
+	
+	/-- The factorial, defined recursively, with custom notation -/
+	def factorial : Nat → Nat
+	  | 0 => 1
+	  | n+1 => (n + 1) * factorial n
+	notation:10000 n "!" => factorial n
+	
+	/-- The factorial is always positive -/
+	theorem factorial_pos : ∀ n, 0 < n ! := by
+	  intro n; induction n <;> grind [factorial]
+	
+	/-- ... and divided by its constituent factors -/
+	theorem dvd_factorial : ∀ n, ∀ k ≤ n, 0 < k → k ∣ n ! := by
+	  intro n; induction n <;>
+	    grind [Nat.dvd_mul_right, Nat.dvd_mul_left_of_dvd, factorial]
+	
+	/-- We show that we find arbitrary large (and thus infinitely
+	many) prime numbers, by picking an arbitrary number `n`
+	and showing that `n! + 1` has a prime factor larger than `n`
+	-/
+	theorem InfinitudeOfPrimes : ∀ n, ∃ p > n, IsPrime p := by
+	  intro n
+	  have : 1 < n ! + 1 := by grind [factorial_pos]
+	  obtain ⟨p, hp, _⟩ := exists_prime_factor (n ! + 1) this
+	  suffices ¬p ≤ n by grind
+	  intro (_ : p ≤ n)
+	  have : 1 < p := hp.1
+	  have : p ∣ n ! := dvd_factorial n p ‹p ≤ n› (by grind)
+	  have := Nat.dvd_sub ‹p ∣ n ! + 1› ‹p ∣ n !›
+	  grind [Nat.add_sub_cancel_left, Nat.dvd_one]
+<<
+
+int exit_code = dpdl_exit_code()
+
+println("Lean lang exit code: " + exit_code)
+
+```
+
+* [Table of Contents](#table-of-contents)
+
+
 ### Embedding 'Modelica' code
 
 'Modelica' code can be embedded and executed within Dpdl by using the keyword **`>>modelica`**
 
 The 'Dpdl language plug-in' **`>>modelica`** is implemented on top to the *OpenModelica* compiler
 
-**Example Dpdl script with embedded 'Modelica' code:**
+**Example dpdl code with embedded 'Modelica' code:**
 
 ```python
 println("executing a bouncing ball physical model simulation using embedded Modelica code...")
