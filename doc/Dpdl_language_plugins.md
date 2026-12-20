@@ -1373,6 +1373,9 @@ int exit_code = dpdl_exit_code()
 println("model simulation exit code: " + exit_code)
 ```
 
+* [Table of Contents](#table-of-contents)
+
+
 ### Embedded language references
 
 - C
