@@ -17,7 +17,7 @@ by
 
 Dpdl allows to access <ins>Native shared C/C++ library</ins> functions seamlessly in the same way as ordinary dpdl functions.
 
-This features makes the dpdl programming language complete also for interacting with low level system components and native libraries.
+This makes **`dpdl-lang`** a complete also for interacting with low level system components and libraries.
 
 ```c
 
@@ -54,7 +54,7 @@ The Dpdl native interface can be used in two different Modes:
 * b) via the Newer Java **FFM** (*Foreign Function Memory*) Native --> **FFM** is available since Java 17+.
 
 
-If required, also both modes (*legacy* & *ffm*) can be activated simultaneously.
+If required, also both modes (*legacy* & *ffm*) can be activated simultaneously for testing or integration purposes.
 
 The mode can be configured in the dpdl configuration file '*DpdlEngine.ini*'
 
@@ -141,7 +141,7 @@ println("")
 
 println("testing file access...")
 
-object fcntl = getClass("Fcntl")
+object fcntl = getObj("Fcntl")
 
 int fh = libc.open("./Test/TestWrite.txt", fcntl.O_RDWR)
 
