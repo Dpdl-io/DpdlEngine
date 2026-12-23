@@ -214,7 +214,7 @@ class Worker : refObj("RealtimeThread") {
  
 This Dpdl example shows the usage and the implementation of the dpdl **`class`** that represents a reusable realtime Asynchronous Event Hanlder.
 
-Example ported to dpdl from the Book: *Realtime Java Platform Programming 2nd edition*
+Example ported to dpdl from the Book: "*Realtime Java Platform Programming 2nd edition*"
 
 ```python
 
