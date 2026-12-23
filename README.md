@@ -114,7 +114,7 @@ Dpdl is built also with AI in mind, where Agents make use of Large Language Mode
 The set of components available in **DpdlAI** enable to automatically generate AI generative <ins>code</ins> and content or <ins>data sections</ins> by means of natural language descriptions contained inside dpdl code and embed the generated code within the execution flow.
 
 <p align="center">
-	<img src="https://www.dpdl.io/images/dpdl/dpdlai.png" width="50%" style="background-color: transparent;">
+	<img src="https://www.dpdl.io/images/dpdl/dpdlai.png" width="35%" style="background-color: transparent;">
 </p>
 
 The AI engine back-ends used for inference can either run completely locally or accessed remotely via compatible RESTful APIs.
