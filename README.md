@@ -18,7 +18,7 @@ by **SEE Solutions** &copy;
 
 Dpdl comes as a very <ins>**compact**</ins> and <ins>**portable**</ins> execution engine (*DpdlEngine*), compatible with JVM, with an **extensible API interface**, that enables to execute <ins>**Dpdl programming language**</ins> code (**dpdl-lang**), as well as code in <ins>**different programming languages**</ins> or any other custom code syntax, <ins>**directly embedded**</ins> within dpdl source code, simultaneously, of multiple types and at it's <ins>**native speed**</ins>.
 
-Dpdl enables **Polyglot programming**, on multiple platforms and on constrained devices like MCUs and SoCs.
+Dpdl enables also **Polyglot programming**, on multiple platforms and on constrained devices like MCUs and SoCs.
 
 ### <ins>**Compact**</ins>, <ins>**Self-contained**</ins>, <ins>**Portable**</ins> and <ins>**Customizable**</ins>
 
@@ -103,11 +103,19 @@ and also for some less known, but yet very powerful programming languages:
 </p>
 
 
-The set of components available in **DpdlAI** enable to automatically generate AI generative <ins>code</ins> and content or <ins>data sections</ins> by means of natural language descriptions contained inside dpdl code and embed the generated code within the execution flow. The AI engine back-ends used for inference can either run completely locally or accessed remotely via compatible RESTful APIs.
-
 Dpdl allows to create custom data containers with built-in database technology defined as '**DpdlPacket**'. It provides a convenient way to <ins>**package</ins>, <ins>handle</ins> and <ins>query</ins> data very <ins>efficiently on memory scarce devices**</ins>.
 
 The component '**DpdlAgent**' includes an agent development middle-ware based on open source for building distributed and mobile multi-agent systems. It fully adheres to *IEEE FIPA* (*Foundation for Intelligent Physical Agents*) specifications, ensuring standardized, interoperable Agent communication and coordination.
+
+## AI enabled
+
+Dpdl is built also with AI in mind, where Agents make use of Large Language Models (LLMs) to accomplish tasks.
+
+<p align="center">
+	<img src="https://www.dpdl.io/images/dpdl/dpdlai.png" style="background-color: transparent;">
+</p>
+
+The set of components available in **DpdlAI** enable to automatically generate AI generative <ins>code</ins> and content or <ins>data sections</ins> by means of natural language descriptions contained inside dpdl code and embed the generated code within the execution flow. The AI engine back-ends used for inference can either run completely locally or accessed remotely via compatible RESTful APIs.
 
 
 ## Dpdl is designed to:
