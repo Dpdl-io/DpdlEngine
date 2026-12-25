@@ -109,15 +109,15 @@ The component '**DpdlAgent**' includes an agent development middle-ware based on
 
 ## AI enabled
 
-Dpdl is built also with AI in mind, where Agents make use of Large Language Models (LLMs) to accomplish tasks.
+Dpdl is built also with AI in mind, where Agents make use of Large Language Models (LLMs) to accomplish tasks in a polyglot runtime environment.
 
-The set of components available in **DpdlAI** enable to automatically generate AI generative <ins>code</ins> and content or <ins>data sections</ins> by means of natural language descriptions contained inside dpdl code and embed the generated code within the execution flow.
+The set of components available in **DpdlAI** enable to automatically generate AI generative <ins>code</ins> and content or <ins>data</ins> sections by means of natural language descriptions contained inside dpdl code and embed the generated code within the execution flow.
 
 <p align="center">
 	<img src="https://www.dpdl.io/images/dpdl/dpdlai.png" width="35%" style="background-color: transparent;">
 </p>
 
-The AI engine back-ends used for inference can either run completely locally or accessed remotely via compatible RESTful APIs.
+The AI engine back-ends used for inference can either be run completely locally or accessed remotely via compatible RESTful APIs.
 
 
 ## Dpdl is designed to:
