@@ -17,7 +17,7 @@ by
 
 JavaScript can be embedded and executed within dpdl code by using the keyword **`>>js`**.
 
-Currently the following engines (Modes) are supported:
+### Currently the following engines (Modes) are supported:
 
 1) Using the '*QuickJS*' javascript engine, [ES2025 Spec](https://tc39.es/ecma262/2025/) compliant (<ins>default mode</ins>)
 2) Using the '*V8*' javascript engine
