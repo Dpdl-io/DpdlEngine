@@ -18,7 +18,7 @@ by **SEE Solutions** &copy;
 
 Dpdl comes as a very <ins>**compact**</ins> and <ins>**portable**</ins> execution engine (*DpdlEngine*), compatible with JVM, with an **extensible API interface**, that enables to execute <ins>**Dpdl programming language**</ins> code (**dpdl-lang**), as well as code in <ins>**different programming languages**</ins> or any other custom code syntax, <ins>**directly embedded**</ins> within dpdl source code, simultaneously, of multiple types and at it's <ins>**native speed**</ins>.
 
-Dpdl enables also **Polyglot programming**, on multiple platforms and on constrained devices like MCUs and SoCs.
+Dpdl enables **Polyglot programming**, on multiple platforms and on constrained devices like MCUs and SoCs.
 
 ### <ins>**Compact**</ins>, <ins>**Self-contained**</ins>, <ins>**Portable**</ins> and <ins>**Customizable**</ins>
 

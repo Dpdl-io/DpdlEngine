@@ -20,8 +20,8 @@ JavaScript can be embedded and executed within Dpdl code by using the keyword **
 Currently the following types (Modes) are supported:
 
 1) Using the '*QuickJS*' javascript engine, [ES2025 Spec](https://tc39.es/ecma262/2025/) compliant (<ins>default mode</ins>)
-2) Using the '*Nashorn*' javascript engine available on the Java platform -> available only on JRE version from 11 to 15
-3) Using the '*V8*' javascript engine (* *available soon*)
+2) Using the '*V8*' javascript engine
+3) Using the lecacy '*Nashorn*' javascript engine available on the Java platform -> available only on JRE version from 11 to 15
 
 
 ### Mode (1) (default mode)
@@ -108,11 +108,12 @@ ex: **dpdl:-o./DpdlLibs/test/my_out.bin**
 **(*)** suffixes: `k` (Kb) , `m` (Mb) , `g`(Gb) 
 
 
-#### official 'QuickJS' documentation with all options available:
+#### official documentation with all options available:
 
-[official QuickJS doc](https://www.dpdl.io/doc/qjs/quickjs.html)
+[JS doc](https://www.dpdl.io/doc/js/dpdljs.html)
 
-### Mode (2)
+
+### Mode (3)
 
 The '*Nashorn*' javascript engine can be activated by explicit configuration via the 'dpdlplugin:' option
 
