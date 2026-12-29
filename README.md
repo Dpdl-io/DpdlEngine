@@ -38,7 +38,8 @@ It enables also dynamic code generation and execution of heterogeneous embedded 
 
 Dpdl provides access to <ins>**JVM platform API's**</ins>, <ins>**Native shared C/C++ libraries**</ins>, <ins>**WASM modules**</ins> and <ins>**GPU compute**</ins>.
 
-The *DpdlEngine* core has the capability to run also on <ins>**constrained devices**</ins> and <ins>**limited memory**</ins> platforms like *MCUs* and *SoCs*. The The static executable of '*DpdlEngine*' core with embedded C compiler included is just **`298 Kb`** in size.
+The *DpdlEngine* core has the capability to run also on <ins>**constrained devices**</ins> and <ins>**limited memory**</ins> platforms like *MCUs* and *SoCs*.
+The static executable of '*DpdlEngine*' core with embedded C compiler included, targeted for MCUs, is just **`298 Kb`** in size.
 
 ## Dpdl components:
 
