@@ -547,110 +547,126 @@ Included are the *Dpdl language plug-ins* for executing '*embedded code sections
 
 ## More dpdl Examples:
 
-
-## **dpdl-lang** sample code that accelerates on GPUs a GELU Neural Network activation function via embedded 'Wgsl' code:
+## **`dpdl-lang`** example that calls native library functions of native C library *libc*
 
 ```python
 import('native')
 
 
-println("testing Wgsl algorithm on GPU...")
-
-println("loading native libraries 'c' and 'dpdlgpu'...")
-
 object libc = native.loadLib("c")
 
-object libgpu = native.loadLib("dpdlgpu")
+println("testing native interface with 'libc'...")
+println("")
 
-raise(libgpu, "Error in loading 'dpdlgpu' lib")
+int uid = libc.getuid()
+println("uid: " + uid)
 
-println("getting dpdlgpu lib version...")
+int gid = libc.getgid()
+println("gid: " + gid)
 
-string ver = libgpu.DPDLNATIVE_GPU_getVersion()
+string env_java = libc.getenv("JAVA_HOME")
+println("env java: " + env_java)
 
-println("version: " + ver)
+int page_size = libc.getpagesize()
+println("page_size: " + page_size)
 
-# we allocate a data buffer with 10000 entries
-long DATA_SIZE = 10000L
-long byte_cnt = 4L
+println("")
+println("setting and getting an environment variable...")
 
-# indexes of the tensors & kernel created
-int idx_tensor_in = 1
-int idx_tensor_out = 1
-int idx_kernel = 1
+string new_env = "MY_env"
 
-println("allocating input buffer...")
+int stat = libc.setenv(new_env, "this is env MEGA", 1)
+println("status: " + stat)
 
-object input_arr = libc.malloc(DATA_SIZE * byte_cnt)
-input_arr.setMemory(0L, DATA_SIZE * byte_cnt, 0x00B)
+println("getting env variable 'MY_env'...")
 
-object output_arr = libc.malloc(DATA_SIZE * byte_cnt)
-output_arr.setMemory(0L, DATA_SIZE * byte_cnt, 0x00B)
+string new_env_val = libc.getenv("MY_env")
+println("env value: " + new_env_val)
+println("")
 
-println("populating input data...")
+println("testing malloc...")
 
-long cnt = 0L
-float f_val
-int tmp
-for(cnt < DATA_SIZE)
-	tmp = randInt(16, 1000)
-	f_val = to_float(tmp)
+object ptr = libc.malloc(1024L)
 
-	input_arr.setFloat(cnt, f_val)
+ptr.setMemory(0L, 1024L, 0x00B)
 
-	cnt = cnt+1L
-endfor
+libc.free(ptr)
 
-int status_in = libgpu.DPDLNATIVE_GPU_createTensorInputS1x1(idx_tensor_in, "f32", DATA_SIZE, input_arr)
-int status_out =  libgpu.DPDLNATIVE_GPU_createTensorOutputS1x1(idx_tensor_out, "f32", DATA_SIZE)
+println("done")
+println("")
 
+println("testing file access...")
 
-dpdl_stack_var_put("precision", "f32")
-dpdl_stack_var_put("workgroup_size", "256, 1, 1")
+object fcntl = getObj("Fcntl")
 
-dpdl_stack_push("dpdl:applyvars")
+int fh = libc.open("./Test/TestWrite.txt", fcntl.O_RDWR)
 
->>wgsl
-	const SCALE_FACTOR: f32 = 0.7978845608028654; // sqrt(2.0 / Math.PI)
-	
-	@group(0) @binding(0) var<storage, read_write> inp: array<{{precision}}>;
-	@group(0) @binding(1) var<storage, read_write> out: array<{{precision}}>;
-	
-	@compute @workgroup_size({{workgroup_size}})
-	fn main(
-	    @builtin(global_invocation_id) GlobalInvocationID: vec3<u32>) {
-	    let i: u32 = GlobalInvocationID.x;
-	    if (i < arrayLength(&inp)) {
-	        let x: f32 = inp[i];
-	        out[i] = select(0.5 * x * (1.0 + tanh(SCALE_FACTOR
-	                 * (x + .044715 * x * x * x))), x, x > 10.0);
-	    }
-	}
-<<
-int exit_code = dpdl_exit_code()
+raise(fh, "Error in opening file")
 
-println("Wgsl exit code: " + exit_code)
+string mydata_str = "this is the content MEGA I write to my file"
 
-int status_kernel = libgpu.DPDLNATIVE_GPU_createKernelS1x1(idx_kernel, idx_tensor_in, idx_tensor_out, DATA_SIZE)
+object ptrstr = libc.malloc(1024L)
+ptrstr.setString(0L, mydata_str, "utf-8")
 
-int status_dispatch = libgpu.DPDLNATIVE_GPU_dispatchKernel(idx_kernel)
+object sz = new("size_t")
+sz.setValue(strlen(mydata_str))
+println("data size: " + sz)
 
-int wait_copy = libgpu.DPDLNATIVE_GPU_waitCopyCPU(idx_kernel, idx_tensor_out, output_arr, DATA_SIZE)
+sz = libc.write(fh, ptrstr, sz)
 
-println("OUTPUT: ")
+println("data size written: " + sz)
+println("")
 
-float f_val_in, f_val_out
-long c = 0L
-for(c < DATA_SIZE)
-	f_val_in = input_arr.getFloat(c)
-	f_val_out = output_arr.getFloat(c)
+libc.free(ptrstr)
 
-	println(f_val_in + "=" + f_val_out)
+println("testing memory copy...")
 
-	c = c+1L
-endfor
+string mymem_data = "my data string to copy: MEGA"
 
-println("finished")
+object char_src = libc.malloc(1024L)
+char_src.setString(0L, mymem_data)
+
+println("char_src is of type: " + typeof(char_src))
+
+object char_dest = libc.malloc(1024L)
+char_dest.setMemory(0L, 1024L, 0x00B)
+
+println("char_dest is of type: " + typeof(char_src))
+
+object size = new("size_t")
+size.setValue(1024L)
+
+int comp = libc.memcmp(char_src, char_dest, size)
+if(comp > 0)
+	println("'*char_dest' is less than *char_src")
+fi
+
+object ptr_dest = new("PointerByReference")
+ptr_dest.setValue(char_dest)
+
+object ptr_content = ptr_dest.getValue()
+
+println("before copy memory is: " + ptr_content.getString(0L))
+
+println("copying from source buffer...")
+
+object p = libc.memcpy(char_dest, char_src, size)
+
+println("after copy memory is: " + ptr_content.getString(0L))
+
+comp = libc.memcmp(char_src, char_dest, size)
+
+if(comp == 0)
+	println("'*char_dest' and '*char_src' now are EQUAL")
+fi
+
+libc.free(ptr)
+libc.free(ptrstr)
+libc.free(char_src)
+libc.free(char_dest)
+
+println("")
+println("done")
 
 ```
 
