@@ -1232,13 +1232,13 @@ Dpdl runs on a wide range of platforms and supports also a small footprint kilob
 
 DpdlEngine V1.0 has been tested on:
 
-	* MacOS aarch64
-	* Linux x86_64
-	* Raspberry PI 3 (armv7l)
-	* Windows 64-bit
-	* Android
-	* JavaME
-	* J2ME (MIDP 1.0/CLDC 1.0 & MIDP 2.0/CLDC 1.1)
+* MacOS aarch64
+* Linux x86_64
+* Raspberry PI 3 (armv7l)
+* Windows 64-bit
+* Android
+* JavaME
+* J2ME (MIDP 1.0/CLDC 1.0 & MIDP 2.0/CLDC 1.1)
 
 
 ### *Dpdl lanugage plug-ins* (for 'embedded code sections') - compatibility matrix

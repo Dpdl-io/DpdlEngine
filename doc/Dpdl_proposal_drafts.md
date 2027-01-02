@@ -26,7 +26,7 @@ Proposal for supporting Interfaces.
 
 An Interface describes a list of functions that a class, which inherits from the interface, must implement.
 
-```python
+```java
 
 interface IA {
 	func foo()
@@ -87,5 +87,6 @@ myb.foo()
 myb.bar()
 
 println("myb->" + myb.foo_bar())
+
 ```
 
