@@ -197,7 +197,7 @@ The AI engine back-ends used for inference can either be run completely locally 
 * **Access to the underlying JVM platform API's and to external java libraries**
 * **Access to Native shared C/C++ libraries**
 * **Features meta-programming techniques**: compile-time (CTMP) and runtime (RTMP) meta-programming
-* **Automatic code generation and execution of 'embedded code sections' at runtime** (*Dpdl language plug-ins*)
+* **Automatic code generation and execution of 'embedded code sections' at runtime** (via *Dpdl language plug-ins*)
 * **Multiple 'Dpdl language plug-ins' available for executing 'embedded code sections':** <em>C, C++, Python, MicroPython, Julia, JavaScript, Lua , Ruby, mruby, Java, PHP, Perl, Groovy, Ring, V, Scheme, Clojure, Tcl, Wat/Wasm, Wgsl, OpenCL, Slang, Lean and Modelica</em> **programming language code can be <ins>embedded</ins> and <ins>executed</ins> directly <ins>within dpdl code**</ins> (interpreted / compiled code)
 * **Everything is already included**, **<ins>No additional installations needed</ins>** (except user libraries)
 * **Further programming languages and syntax interpreters can be embedded via a dedicated kernel execution interface in form of 'Dpdl language plug-ins'**
@@ -234,7 +234,7 @@ The speedup is x 25 times faster compared to a standard record store access
 
 ## Examples
 
-### **dpdl-lang** example: Download and decode data in json format via http
+### **`dpdl-lang`** example: Download and decode data in json format via http
 
 ```c
 import('http')
@@ -282,7 +282,7 @@ endfor
 println("finished!")
 ```
 
-### **dpdl-lang** example that makes use of external java libraries
+### **`dpdl-lang`** example that makes use of external java libraries
 
 This dpdl example implements a 3D model visualization of chemical molecules (in this case hydrogen) using the JavaFX library. The model can be rotated freely with mouse events and toggled via key events (ported to dpdl from javafx examples)
 
@@ -295,7 +295,7 @@ This dpdl example implements a 3D model visualization of chemical molecules (in 
 [VIDEO of Dpdl sample 3D application](https://youtu.be/82SRI_L3vLc)
 
 
-### **dpdl-lang** example that make use of dpdl **`class`** type Inheritance and Polymorphism
+### **`dpdl-lang`** example that make use of dpdl **`class`** type Inheritance and Polymorphism
 
 ```python
 class Car mycar("Jeep", "Mercedes")
@@ -367,7 +367,7 @@ class Car : Vehicle {
 Here you can find a more articulated example: [test/testClassSub2.h](https://github.com/Dpdl-io/DpdlEngine/blob/main/DpdlLibs/test/testClassSub2.h) of the example
 
 
-## **dpdl-lang** sample code that make use of java JVM classes
+## **`dpdl-lang`** sample code that make use of java JVM classes
 
 ### Example 1: Implementation of of dpdl class to write data (buffered) to a file
 
@@ -436,7 +436,7 @@ The example below, to show the flexibility of dpdl, implements the <ins>same log
 [jre/dpdlMyWriter.h](https://github.com/Dpdl-io/DpdlEngine/blob/main/DpdlLibs/jre/dpdlMyWriter.h)
 
 
-## **dpdl-lang** example with 'embedded code sections' in different programming languages (*C, JavaScript and Python*)
+## **`dpdl-lang`** example with 'embedded code sections' in different programming languages (*C, JavaScript and Python*)
 
 ```c
 println("with Dpdl you can embed and execute code sections in many different programming languages, simultaneously and of multiple types...")
@@ -670,74 +670,8 @@ println("done")
 
 ```
 
-## **dpdl-lang** example with 'embedded code sections' in different programming languages (*C, JavaScript and Python*)
 
-```c
-println("with Dpdl you can embed and execute code sections in many different programming languages, simultaneously and of multiple types...")
-println("")
-
-println("embedding some C code...")
-
->>c
-	#include <stdio.h>
-
-	int v = 1000;
-	float x = 23.0;
-	char *m = "this message is printed in c";
-
-	for(int i = 0; i < v; i++){
-		printf("msg: %s %d %lf\n", m, i, x);
-	}
-<<
-
-int exit_code = dpdl_exit_code()
-
-println("embedded C exit code: " + exit_code)
-println("")
-
-println("embedding some javascript code...")
-
-
-dpdl_stack_push("my Hello Message!!!")
->>js
-	import { fib } from "./DpdlLibs/js/fib_module.js";
-
-	var a_message = "null";
-
-	if(scriptArgs.length > 0){
-		a_message = scriptArgs[0];
-	}
-	std.printf("Message = %s %d", a_message, 23);
-	console.log('');
-	console.log('this fibonacci calculation is perfomed in javascript');
-	console.log("fib(10)=", fib(10));
-<<
-
-exit_code = dpdl_exit_code()
-
-println("embedded javascript exit code: " + exit_code)
-println("")
-
-println("you can embed many other languages too...")
-
-println("we list them with via embedded python code:")
-
->>python
-	languages = ['C', 'C++', 'Python', 'JavaScript', 'Julia', 'Lua', 'Ruby', 'Java', 'PHP', 'Perl', 'Groovy', 'Clojure', 'Tcl', 'Modelica', '...']
-	
-	for language in languages:
-		print(language)
-<<
-
-exit_code = dpdl_exit_code()
-
-println("embedded python exit code: " + exit_code)
-println("")
-
-println("and more 'Dpdl lanuage plug-ins' will follow and you can also create your owns")
-```
-
-## **dpdl-lang** sample code that accelerates on GPUs a GELU Neural Network activation function via embedded 'Wgsl' code:
+## **`dpdl-lang`** sample code that accelerates on GPUs a GELU Neural Network activation function via embedded 'Wgsl' code:
 
 ```python
 import('native')
@@ -843,7 +777,7 @@ println("finished")
 
 ```
 
-## **dpdl-lang** example code that implements a simple **CoAP** (*Constrained Application Protocol*) client using high a level Dpdl API
+## **`dpdl-lang`** example code that implements a simple **CoAP** (*Constrained Application Protocol*) client using high a level Dpdl API
 
 ```python
 
@@ -919,47 +853,47 @@ fi
 Note: The underlying low level CoAP API can also be accessed directly for more specific implementations
 
 
-### **dpdl-lang** example to Get and decode News via http in JSON format 
+### **`dpdl-lang`** example to Get and decode News via http in JSON format 
 
 This is a small sample app written with Dpdl that gets the top 10 news stories via http in 'json' format:
 
 [app/getnews/dpdlGetNews.h](https://github.com/Dpdl-io/DpdlEngine/blob/main/DpdlLibs/app/getnews/dpdlGetNews.h)
 
 
-### **dpdl-lang** implementation of SHA-1 hash algorithm
+### **`dpdl-lang`** implementation of SHA-1 hash algorithm
 
 Implementation of SHA-1 hash algorithm entirely written in Dpdl
 
 [app/dpdlSHA-1/dpdlSHA-1impl.h](https://github.com/Dpdl-io/DpdlEngine/blob/main/DpdlLibs/app/dpdlSHA-1/dpdlSHA-1impl.h)
 
 
-### Simple **dpdl-lang** example that executes an embedded 'java' code and an embedded 'C' code directly within Dpdl
+### Simple **`dpdl-lang`** example that executes an embedded 'java' code and an embedded 'C' code directly within Dpdl
 
 [app/simple/dpdlSimpleJavaAndC.h](https://github.com/Dpdl-io/DpdlEngine/blob/main/DpdlLibs/app/simple/dpdlSimpleJavaAndC.h)
 
 
-### **dpdl-lang** example that uses the 'sql' Dpdl language plug-in to retrieve data from a database and handle the result set
+### **`dpdl-lang`** example that uses the 'sql' Dpdl language plug-in to retrieve data from a database and handle the result set
 
 Dpdl sample code that connects to the database and performs a query, retrieves and prints out the result set, encodes the result set to a json string, and than decodes the json string to an object that can be accessed as a HashMap
 
 [sql/dpdlSqlExampleJson.h](https://github.com/Dpdl-io/DpdlEngine/blob/main/DpdlLibs/sql/dpdlSqlExampleJson.h) 
 
 
-### **dpdl-lang** example that uses the 'Wgsl' Dpdl language plug-in to scale computations directly on GPU's
+### **`dpdl-lang`** example that uses the 'Wgsl' Dpdl language plug-in to scale computations directly on GPU's
 
 Dpdl sample code that implements a high-performing neural network activation function (GELU) on GPUs using the dpdl language plug-in 'Wgsl' that allows to embed and execute WGSL code (WebGPU Shading language) directly within Dpdl.
 
 [wgsl/dpdlWgslTest.h](https://github.com/Dpdl-io/DpdlEngine/blob/main/DpdlLibs/wgsl/dpdlWgslTest.h)
 
 
-### **dpdl-lang** example that uses the 'Modelica' Dpdl language plug-in to run a cyber-physical model simulation
+### **`dpdl-lang`** example that uses the 'Modelica' Dpdl language plug-in to run a cyber-physical model simulation
 
 Dpdl sample code that performs the physical simulation of a bouncing ball with embedded 'Modelica' code
 
 [modelica/dpdlModelicaExample_simple.h](https://github.com/Dpdl-io/DpdlEngine/blob/main/DpdlLibs/modelica/dpdlModelicaExample_simple.h)
 
 
-### More **dpdl-lang** Examples
+### More **`dpdl-lang`** Examples
 	
 You can find more Dpdl code snippet on the following page: 
 [Dpdl_Examples.md](https://github.com/Dpdl-io/DpdlEngine/blob/main/Dpdl_Examples.md)
